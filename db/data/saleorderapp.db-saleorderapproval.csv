@@ -1,0 +1,2 @@
+salesOrderId,ID,salesOrg,soldToParty,netValue,currency,approvalStatus,approverComment
+2,101,1710,17100003,175.50,USD,Pending,still Pending

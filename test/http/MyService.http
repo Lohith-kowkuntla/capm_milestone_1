@@ -1,0 +1,117 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### A_SalesOrder
+# @name A_SalesOrder_GET
+GET {{server}}/odata/v4/my/A_SalesOrder
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SalesOrder
+# @name A_SalesOrder_POST
+POST {{server}}/odata/v4/my/A_SalesOrder
+Content-Type: application/json
+
+{
+    "SalesOrder": "1",
+    "SalesOrganization": "1710",
+    "SoldToParty": "USCU_S07",
+    "CreationDate": null,
+    "CreatedByUser": "BPINST",
+    "LastChangeDate": null,
+    "TotalNetAmount": "9380.00",
+    "TransactionCurrency": "USD",
+    "SalesOrderApprovalReason": "",
+    "SalesDocApprovalStatus": ""
+}
+
+
+
+### A_SalesOrder
+# @name A_SalesOrder_PATCH
+POST {{server}}/odata/v4/my/A_SalesOrder
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "1",
+  "SalesOrganization": "1710",
+  "SoldToParty": "y-17712606",
+  "TotalNetAmount": "175.50",
+  "TransactionCurrency": "12606",
+  "SalesDocApprovalStatus": "6",
+  "SalesOrderApprovalReason": "2606",
+  "CreationDate": "2002-01-07",
+  "CreatedByUser": "ser-17712606",
+  "LastChangeDate": "2016-08-27",
+  "to_approval": {
+    "ID": "24829727-4c7d-4621-94b2-e87a0447e18a",
+    "salesOrderId": "saleorderapproval-24829727"
+  }
+}
+
+
+### A_SalesOrder
+# @name A_SalesOrder_DELETE
+DELETE {{server}}/odata/v4/my/A_SalesOrder/r-17712606
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### saleorderapproval
+# @name saleorderapproval_GET
+GET {{server}}/odata/v4/my/saleorderapproval
+Authorization: Basic {{username}}:{{password}}
+
+
+### saleorderapproval
+# @name saleorderapproval_POST
+POST {{server}}/odata/v4/my/saleorderapproval
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "salesOrderId": "saleorderapproval-24829727",
+  "ID": "24829727-4c7d-4621-94b2-e87a0447e18a",
+  "salesOrg": "salesOrg-24829727",
+  "soldToParty": "soldToParty-24829727",
+  "netValue": 35.3,
+  "currency": "727",
+  "approvalStatus": "Rejected",
+  "approverComment": "approverComment-24829727",
+  "createdAt": "2013-10-15T00:00:00.000Z",
+  "createdBy": "createdBy.es6qn@example.net",
+  "modifiedAt": "2018-10-11T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.es6qn@example.net"
+}
+
+
+### saleorderapproval
+# @name saleorderapproval_PATCH
+PATCH {{server}}/odata/v4/my/saleorderapproval(ID=24829727-4c7d-4621-94b2-e87a0447e18a,salesOrderId='saleorderapproval-24829727')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "salesOrderId": "saleorderapproval-24829727",
+  "ID": "24829727-4c7d-4621-94b2-e87a0447e18a",
+  "salesOrg": "salesOrg-24829727",
+  "soldToParty": "soldToParty-24829727",
+  "netValue": 35.3,
+  "currency": "727",
+  "approvalStatus": "Rejected",
+  "approverComment": "approverComment-24829727",
+  "createdAt": "2013-10-15T00:00:00.000Z",
+  "createdBy": "createdBy.es6qn@example.net",
+  "modifiedAt": "2018-10-11T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.es6qn@example.net"
+}
+
+
+### saleorderapproval
+# @name saleorderapproval_DELETE
+DELETE {{server}}/odata/v4/my/saleorderapproval(ID=24829727-4c7d-4621-94b2-e87a0447e18a,salesOrderId='saleorderapproval-24829727')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
